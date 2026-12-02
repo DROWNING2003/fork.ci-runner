@@ -1,0 +1,19 @@
+name: Isodo CI smoke
+
+on:
+  push:
+    branches: [isodo-ci-smoke]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: [self-hosted, isodo, linux, arm64]
+    timeout-minutes: 5
+    steps:
+      - name: Check the Isodo guest
+        run: |
+          test "$(uname -m)" = aarch64
+          git --version
+          printf 'Isodo sandbox OK\n'
